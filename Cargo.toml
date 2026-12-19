@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/loom", "crates/message"]
+members = ["crates/loom", "crates/message", "crates/contract", "crates/wire", "crates/daemon", "crates/translator"]
 resolver = "2"
 
 [workspace.package]
@@ -7,7 +7,38 @@ edition = "2021"
 rust-version = "1.89"
 
 [workspace.dependencies]
+# The message contract and the Loom's library, which this workspace holds: the
+# Capsule and the Codex Harness Nexus import them by git rev, and the patch
+# below sends those to these paths, so one Message and one ThreadName are in
+# the build.
+message = { path = "crates/message" }
+loom = { path = "crates/loom" }
+# The harness library 1.0.2: SessionId, which a Codex session is named by.
+harness = { package = "harness-nexus-library", git = "https://github.com/LiGoldragon/harness-nexus-library", rev = "1baa0d911f8ce018edc860c225a91ca54b4902e9", default-features = false }
+# The Capsule's contract and wire, Capsule Nexus 1.2.4 (branch notion-capsule):
+# Session, Pane, Harness and Known, its signal, and the name its sockets are
+# called by.
+capsule = { package = "capsule-contract", git = "https://github.com/LiGoldragon/capsule-nexus", rev = "e2edf143424337cc974f2da8ff99a016830988f7" }
+capsule-wire = { package = "capsule-nexus-wire", git = "https://github.com/LiGoldragon/capsule-nexus", rev = "e2edf143424337cc974f2da8ff99a016830988f7" }
+# The Codex Harness Nexus's contract and wire, 1.2.5: its signal, and the name
+# its sockets are called by.
+codex = { package = "codex-harness-contract", git = "https://github.com/LiGoldragon/codex-harness-nexus", rev = "8592cec19e9b50cc0f3ee02f0a88b68b283849b2" }
+codex-wire = { package = "codex-harness-nexus-wire", git = "https://github.com/LiGoldragon/codex-harness-nexus", rev = "8592cec19e9b50cc0f3ee02f0a88b68b283849b2" }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d" }
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3" }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f", default-features = false }
 nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0", default-features = false }
+nexus-exchange = { git = "https://github.com/LiGoldragon/nexus", rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0", default-features = false }
+nexus-querying = { git = "https://github.com/LiGoldragon/nexus", rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0", default-features = false }
+nexus-serving = { git = "https://github.com/LiGoldragon/nexus", rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0", default-features = false }
+tokio = { version = "1.53", default-features = false }
+shared-translator = { package = "translator", git = "https://github.com/LiGoldragon/translator", rev = "ec4980317a06b2d0c2d3430e6d4f9e6dd47c7eb0", default-features = false, features = ["unix"] }
+translator-client = { git = "https://github.com/LiGoldragon/translator", rev = "1c5c8f17baf1788da7d00723d6964fba2a10510c", default-features = false }
+translator-serving = { git = "https://github.com/LiGoldragon/translator", rev = "1c5c8f17baf1788da7d00723d6964fba2a10510c", default-features = false }
+translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "1c5c8f17baf1788da7d00723d6964fba2a10510c", default-features = false }
+
+# The Capsule and the Codex Harness Nexus depend on message and loom by git rev
+# 2192306 of this repository: those are these members, so the types unify.
+[patch."https://github.com/LiGoldragon/message-nexus"]
+message = { path = "crates/message" }
+loom = { path = "crates/loom" }

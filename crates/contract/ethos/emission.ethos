@@ -1,0 +1,7 @@
+Emission
+[ :message:signal:[ RequestId ] ]
+[ Mint ]
+[ Minting.[
+    Minted.RequestId
+    Unminted.Integer ] ]
+[]

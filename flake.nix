@@ -1,5 +1,5 @@
 {
-  description = "Message Nexus 0.1.0 — the contracts the Capsule and the Codex Harness Nexus import";
+  description = "Message Nexus 0.2.0 — the Nexus that finds the threads running and hands a message to the one it is for, and its translator";
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";
@@ -20,6 +20,50 @@
     let
       lib = base.inputs.nixpkgs.lib;
       cargoNix = ./Cargo.nix;
+      workspaces = lib.genAttrs base.lib.systems (
+        system:
+        let
+          context = base.lib.contexts.${system};
+          pkgs = context.pkgs;
+          composed = base.lib.workspace.${system} { inherit cargoNix; };
+          generated = composed.workspace;
+          # A member built with the features its binaries are written for.
+          # Its crates are the base's, under the feature set name this build
+          # takes: the daemon's plain, the CLI's datom.
+          memberWith = composed.binaries;
+          daemon = memberWith "message-nexus-daemon" [ ];
+          built = memberWith "message-nexus-translator" [ "default" "text" ];
+          translator = pkgs.runCommand "message-translator" { } ''
+            mkdir -p "$out/bin"
+            cp ${built}/bin/message-translator "$out/bin/message-translator"
+          '';
+          cli = pkgs.runCommand "message-nexus-cli" { } ''
+            mkdir -p "$out/bin" "$out/libexec"
+            for executable in message message-meta message-place message-configuration; do
+              cp ${built}/bin/$executable "$out/bin/$executable"
+            done
+            cp ${built}/bin/message-pair "$out/libexec/message-pair-launcher"
+          '';
+          pair = pkgs.writeShellScriptBin "message-pair" ''
+            if [[ $# -ne 1 ]]; then
+              echo "usage: message-pair '<Place>'" >&2
+              exit 64
+            fi
+            exec ${cli}/libexec/message-pair-launcher "$1" \
+              ${daemon}/bin/message-nexus \
+              ${translator}/bin/message-translator \
+              70000 8388608 25 1048576 64
+          '';
+          default = pkgs.symlinkJoin {
+            name = "message-nexus";
+            paths = [ daemon translator cli pair ];
+          };
+        in
+        {
+          packages = { inherit daemon translator cli pair default; };
+          inherit generated;
+        }
+      );
       workspace = base.lib.workspaceOutputs {
         inherit cargoNix;
         # The tests live in a test repository. Each member's check is the
@@ -44,6 +88,11 @@
             contractGroups = {
               message = [
                 { declaration = ./crates/message/ethos/signal.ethos; committed = ./crates/message/src/generated/signal.rs; }
+              ];
+              contract = [
+                { declaration = ./crates/contract/ethos/meta.ethos; committed = ./crates/contract/src/generated/meta.rs; }
+                { declaration = ./crates/contract/ethos/matrix.ethos; committed = ./crates/contract/src/generated/matrix.rs; }
+                { declaration = ./crates/contract/ethos/emission.ethos; committed = ./crates/contract/src/generated/emission.rs; }
               ];
               loom = [
                 { declaration = ./crates/loom/ethos/library.ethos; committed = ./crates/loom/src/generated/library.rs; }
@@ -88,6 +137,7 @@
       };
     in
     {
-      inherit (workspace) packages checks devShells;
+      packages = lib.mapAttrs (system: built: workspace.packages.${system} // built.packages) workspaces;
+      inherit (workspace) checks devShells;
     };
 }

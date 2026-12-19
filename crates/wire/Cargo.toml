@@ -1,0 +1,17 @@
+[package]
+name = "message-nexus-wire"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+message-contract = { path = "../contract" }
+capsule-wire.workspace = true
+codex-wire.workspace = true
+shared-translator.workspace = true
+signal.workspace = true
+nexus-exchange.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"

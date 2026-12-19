@@ -1,0 +1,38 @@
+[package]
+name = "message-nexus-daemon"
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+# The Nexus holds the contracts without `translating`: no string is made and
+# no randomness is read here; they are the translator's. It calls the Capsule
+# Nexus and the Codex Harness Nexus by Signal, Nexus to Nexus, as vision
+# translator 0 draws it.
+[lib]
+name = "message_nexus"
+
+[[bin]]
+name = "message-nexus"
+path = "src/main.rs"
+
+[dependencies]
+message-contract = { path = "../contract" }
+message-nexus-wire = { path = "../wire" }
+message.workspace = true
+loom.workspace = true
+capsule.workspace = true
+codex.workspace = true
+harness.workspace = true
+signal.workspace = true
+nexus.workspace = true
+nexus-exchange.workspace = true
+nexus-querying.workspace = true
+nexus-serving.workspace = true
+shared-translator.workspace = true
+rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+nix = { version = "0.30", features = ["fs", "poll", "user"] }
+
+[lints.rust]
+unsafe_code = "forbid"

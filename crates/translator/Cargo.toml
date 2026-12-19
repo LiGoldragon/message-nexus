@@ -1,0 +1,54 @@
+[package]
+name = "message-nexus-translator"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+# The translator holds the minting of an id and every word the commands speak:
+# the contract's `translating` feature turns the first on, under this crate's
+# `text`.
+[lib]
+name = "message_translator"
+
+[dependencies]
+message-nexus-wire = { path = "../wire" }
+message-contract = { path = "../contract" }
+nexus-exchange.workspace = true
+shared-translator.workspace = true
+translator-client.workspace = true
+translator-serving.workspace = true
+signal.workspace = true
+
+[features]
+default = []
+text = ["message-contract/translating", "shared-translator/text", "translator-client/datom", "translator-serving/text"]
+
+[[bin]]
+name = "message"
+path = "src/bin/message.rs"
+required-features = ["text"]
+
+[[bin]]
+name = "message-meta"
+path = "src/bin/message-meta.rs"
+required-features = ["text"]
+
+[[bin]]
+name = "message-place"
+path = "src/bin/message-place.rs"
+required-features = ["text"]
+
+[[bin]]
+name = "message-translator"
+path = "src/bin/message-translator.rs"
+required-features = ["text"]
+
+[[bin]]
+name = "message-pair"
+path = "src/bin/message-pair.rs"
+required-features = ["text"]
+
+[[bin]]
+name = "message-configuration"
+path = "src/bin/message-configuration.rs"
+required-features = ["text"]
