@@ -1,5 +1,66 @@
 # Upgrades
 
+## 0.3.0 — the repin of 82n3: Ethos Zero 52.0.1, Signal 18, Nexus 0.18, Translator 0.14.1, Capsule 1.3.1, Codex Harness 1.3.0; `message` and `loom` leave
+
+**Move all peers together; a 0.2.1 peer does not greet.** The greeting is now
+the `Input`'s digest composed with the `Output`'s (`<Input as Greeting>::GREETING`);
+the per-file `DIGEST` constants are gone. Each socket's greeting moves
+(checked by printing `<message_contract::Call as Greeting>::GREETING` and
+`<message_contract::meta::Input as Greeting>::GREETING` of this build), and a
+0.2.1 peer's is refused with the new digest. The Nexus's own calls out move
+with the peers it calls:
+
+| Greeting | 0.2.1 | 0.3.0 |
+|---|---|---|
+| public socket (`message::signal::Input`) | `7413983324309847871` | `1242835372505823096` |
+| meta socket | `-8843218506556817923` | `7477808729481109457` |
+| the Capsule's public socket, which the Nexus calls | `3201765465725208255` | `1933157206963538476` |
+| the Codex Harness Nexus's public socket, which the Nexus calls | `8241496181835172281` | `310933609081210913` |
+
+**The Matrix file is read as it is.** Nothing in the Matrix's shape moves
+(`Configuration.{ ⟦Session⟧ }`, with the Capsule's `Session` unchanged in
+shape), so a file of 0.2.1 reads, no upgrade is written and no subversion is
+cut for the file; a file of an earlier format is refused as before (ruling
+csz3: no upgrade). The Matrix's own digest,
+`<message_contract::matrix::Configuration as Contracted>::CONTRACT_DIGEST`
+(`-8505288310260681425`), is new at this Ethos Zero; the file does not carry
+it. The repin moves the wire and the greetings, so every member takes a minor
+version (0.3.0): `message-contract`, `message-nexus-wire`,
+`message-nexus-daemon` and `message-nexus-translator`.
+
+- **`message` and `loom` are no longer members.** `crates/message` and
+  `crates/loom` are removed, with the self-`[patch]`: the workspace takes
+  `message` 0.2.0 and `loom` 1.3.0 from signal-message-nexus at `865d0e4`
+  (full hash `865d0e4fa0cec37f70fd3cfc51a65133cce329dc`), by git rev
+  and package name. Capsule Nexus 1.3.1 and Codex Harness Nexus 1.3.0 take them
+  from the same revision, so one `Message` and one `ThreadName` are in the
+  build. The flake no longer checks their generated files; signal-message-nexus
+  does.
+- **ethos-zero 52.0.1 (E, `ffd49c2`)**, the flake input (now named by
+  revision, locked to it) and the generated-contract check. The three
+  generated files of `message-contract` are regenerated at E: every type bears
+  `Contracted`, the meta `Input` bears `Greeting`, the `Matrix`'s
+  `Configuration` bears a digest, and the emission's `Mint` is unchanged in
+  name. The meta's `DIGEST` constant is gone.
+- **`message_contract::Call`**, written by hand, bears `Greeting` in place of
+  `Contracted`: its greeting is the signal's own,
+  `<message::signal::Input as Greeting>::GREETING`, so the socket greets as the
+  signal does. No hand-written type is named by a declaration, so none bears
+  `Contracted`. The daemon's `Lane` bound reads `Greeting`.
+- **signal 18.0.0 (S, `1ba7c85`)**, nexus 0.18.0, nexus-exchange and
+  nexus-querying 0.12.0, nexus-serving 0.13.0 (N, `b066d9d`), translator
+  sub-crates together at `ff0629a` (translator-client 0.10.0,
+  translator-contract 0.7.0, translator-serving 0.15.2), the translator root
+  at `6c878ba` (0.14.0, the revision the sub-crates and the nexus crates name:
+  its source is the same at every revision); tokio 1.54.2.
+- **capsule-nexus 1.3.1 (`f779ba5`)**, `capsule-contract` and
+  `capsule-nexus-wire`, in place of `e2edf14` (1.2.4).
+- **codex-harness-nexus 1.3.0 (`04885fe`)**, `codex-harness-contract` and
+  `codex-harness-nexus-wire`, in place of `8592cec`.
+- **harness-nexus-library 1.1.0 (`66a018e`)**, in place of 1.0.2 (`1baa0d9`).
+- datom-codec `f95ddde` and protos `e1d7e96` stay; the lock holds one of each,
+  one signal (18.0.0), one translator and one `message`.
+
 ## 0.2.1 — a revision: the Matrix file is staged by the temporary-file library
 
 **Nothing moves together on the wire.** No type, input or output changes: the

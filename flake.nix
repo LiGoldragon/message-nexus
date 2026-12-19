@@ -1,11 +1,11 @@
 {
-  description = "Message Nexus 0.2.1 — the Nexus that finds the threads running and hands a message to the one it is for, and its translator";
+  description = "Message Nexus 0.3.0 — the Nexus that finds the threads running and hands a message to the one it is for, and its translator";
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";
     # The generator that regenerates each committed contract for its check.
     ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero";
+      url = "github:LiGoldragon/ethos-zero/ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405";
       inputs.base.follows = "base";
     };
   };
@@ -86,16 +86,10 @@
             # Local imports are resolved across the declarations of one crate.
             # Keep each filename: Ethos maps its stem to its Rust namespace.
             contractGroups = {
-              message = [
-                { declaration = ./crates/message/ethos/signal.ethos; committed = ./crates/message/src/generated/signal.rs; }
-              ];
               contract = [
                 { declaration = ./crates/contract/ethos/meta.ethos; committed = ./crates/contract/src/generated/meta.rs; }
                 { declaration = ./crates/contract/ethos/matrix.ethos; committed = ./crates/contract/src/generated/matrix.rs; }
                 { declaration = ./crates/contract/ethos/emission.ethos; committed = ./crates/contract/src/generated/emission.rs; }
-              ];
-              loom = [
-                { declaration = ./crates/loom/ethos/library.ethos; committed = ./crates/loom/src/generated/library.rs; }
               ];
             };
             checkGroup = crate: declarations:

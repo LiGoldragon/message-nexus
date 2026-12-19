@@ -43,26 +43,6 @@ rec {
   # You can override the features with
   # workspaceMembers."${crateName}".build.override { features = [ "default" "feature1" ... ]; }.
   workspaceMembers = {
-    "loom" = rec {
-      packageId = "loom";
-      build = internal.buildRustCrateWithFeatures {
-        packageId = "loom";
-      };
-
-      # Debug support which might change between releases.
-      # File a bug if you depend on any for non-debug work!
-      debug = internal.debugCrate { inherit packageId; };
-    };
-    "message" = rec {
-      packageId = "message";
-      build = internal.buildRustCrateWithFeatures {
-        packageId = "message";
-      };
-
-      # Debug support which might change between releases.
-      # File a bug if you depend on any for non-debug work!
-      debug = internal.debugCrate { inherit packageId; };
-    };
     "message-contract" = rec {
       packageId = "message-contract";
       build = internal.buildRustCrateWithFeatures {
@@ -159,9 +139,9 @@ rec {
       };
       "bumpalo" = rec {
         crateName = "bumpalo";
-        version = "3.20.3";
+        version = "3.20.4";
         edition = "2021";
-        sha256 = "0jc6va3nwcqikm7chnpdv1s87my3gs2j7g1sc7g3k91brg3arxbj";
+        sha256 = "1nrq69ym33pmydashsxw1447a0r3v1q87drch9xzpchyzmkcz847";
         authors = [
           "Nick Fitzgerald <fitzgen@gmail.com>"
         ];
@@ -232,7 +212,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "full" "parsing" "printing" "proc-macro" ];
           }
@@ -241,9 +221,9 @@ rec {
       };
       "bytes" = rec {
         crateName = "bytes";
-        version = "1.12.1";
+        version = "1.12.2";
         edition = "2021";
-        sha256 = "017z19dpg4f942h051m7bpnzcgng042hhcpd7bmg7bjjqd42lrgw";
+        sha256 = "0z6xjs7a66qmhag9nlvv8m4wnk370c8cg8l4qqr8fbay06yzwvbp";
         authors = [
           "Carl Lerche <me@carllerche.com>"
           "Sean McArthur <sean@seanmonstar.com>"
@@ -257,13 +237,13 @@ rec {
       };
       "capsule-contract" = rec {
         crateName = "capsule-contract";
-        version = "1.2.4";
+        version = "1.3.1";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/capsule-nexus";
-          rev = "e2edf143424337cc974f2da8ff99a016830988f7";
-          sha256 = "1hksmyl16297zyplxy1vpyra8cbh75pfpiwb1xw4y92yvh0kzhq3";
+          rev = "f779ba59ffbd5e92edcc5f9bbaa074aa75741685";
+          sha256 = "00xd49cqc4s4m1r6zqjaaf6r7z0gcsa9ps8b7s083k17pw9wlylq";
         };
         libName = "capsule";
         dependencies = [
@@ -316,13 +296,13 @@ rec {
       };
       "capsule-nexus-wire" = rec {
         crateName = "capsule-nexus-wire";
-        version = "1.2.4";
+        version = "1.3.1";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/capsule-nexus";
-          rev = "e2edf143424337cc974f2da8ff99a016830988f7";
-          sha256 = "1hksmyl16297zyplxy1vpyra8cbh75pfpiwb1xw4y92yvh0kzhq3";
+          rev = "f779ba59ffbd5e92edcc5f9bbaa074aa75741685";
+          sha256 = "00xd49cqc4s4m1r6zqjaaf6r7z0gcsa9ps8b7s083k17pw9wlylq";
         };
         libName = "capsule_nexus_wire";
         dependencies = [
@@ -355,9 +335,9 @@ rec {
       };
       "cfg-if" = rec {
         crateName = "cfg-if";
-        version = "1.0.4";
+        version = "1.0.5";
         edition = "2018";
-        sha256 = "008q28ajc546z5p2hcwdnckmg0hia7rnx52fni04bwqkzyrghc4k";
+        sha256 = "0026j56901nzjraap3da0a8njw42j66zcxnn6s2s9aa5bcblhxjf";
         libName = "cfg_if";
         authors = [
           "Alex Crichton <alex@alexcrichton.com>"
@@ -379,13 +359,13 @@ rec {
       };
       "codex-harness-contract" = rec {
         crateName = "codex-harness-contract";
-        version = "1.2.5";
+        version = "1.3.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/codex-harness-nexus";
-          rev = "8592cec19e9b50cc0f3ee02f0a88b68b283849b2";
-          sha256 = "184ca8k3m09kg2vj0n9hk21j5vkyk0z9pyc2ws24r4hbd6cfic9s";
+          rev = "04885febd4734cef104397bcb70923b501755c69";
+          sha256 = "00k61vh7gvh7dpsqwbldj94d1q9hyh810spcqqwd7kq5c63ixa1c";
         };
         libName = "codex_harness";
         dependencies = [
@@ -433,13 +413,13 @@ rec {
       };
       "codex-harness-nexus-wire" = rec {
         crateName = "codex-harness-nexus-wire";
-        version = "1.2.5";
+        version = "1.3.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/codex-harness-nexus";
-          rev = "8592cec19e9b50cc0f3ee02f0a88b68b283849b2";
-          sha256 = "184ca8k3m09kg2vj0n9hk21j5vkyk0z9pyc2ws24r4hbd6cfic9s";
+          rev = "04885febd4734cef104397bcb70923b501755c69";
+          sha256 = "00k61vh7gvh7dpsqwbldj94d1q9hyh810spcqqwd7kq5c63ixa1c";
         };
         libName = "codex_harness_nexus_wire";
         dependencies = [
@@ -472,6 +452,11 @@ rec {
           {
             name = "signal";
             packageId = "signal";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "tempfile";
+            packageId = "tempfile";
             usesDefaultFeatures = false;
           }
         ];
@@ -542,9 +527,9 @@ rec {
       };
       "equivalent" = rec {
         crateName = "equivalent";
-        version = "1.0.2";
+        version = "1.0.3";
         edition = "2015";
-        sha256 = "03swzqznragy8n0x31lqc78g2af054jwivp7lkrbrc0khz74lyl7";
+        sha256 = "09nqddaa84mix3vil6r02jlmya3qypi4j45dhzb8yphf83ap9l80";
 
       };
       "errno" = rec {
@@ -590,14 +575,14 @@ rec {
       };
       "ethos-zero" = rec {
         crateName = "ethos-zero";
-        version = "41.0.0";
+        version = "52.0.1";
         edition = "2024";
         crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/ethos-zero";
-          rev = "ab7a180db70193a0e6cd0a6e4467b49aab977e74";
-          sha256 = "1g3a22h1z564a09y9x4yj54avx2rnny3mzshm1n891m8lz5bwh37";
+          rev = "ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405";
+          sha256 = "1304px9306jllmragg28p2vdr15xp0z5qlxf74qnwpqdhadk9mw9";
         };
         libName = "ethos_zero";
         dependencies = [
@@ -635,7 +620,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             features = [ "full" ];
           }
         ];
@@ -744,7 +729,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             features = [ "full" ];
           }
         ];
@@ -863,13 +848,13 @@ rec {
       };
       "harness-nexus-library" = rec {
         crateName = "harness-nexus-library";
-        version = "1.0.2";
+        version = "1.1.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/harness-nexus-library";
-          rev = "1baa0d911f8ce018edc860c225a91ca54b4902e9";
-          sha256 = "1r7l46f919y9dg1qdclskyc47nm689ncfw8mvvy850q3in7j284l";
+          rev = "66a018e340014b9675fe640ac731211a24465910";
+          sha256 = "0k3w7qx0wy1rh1cc1mmq38g1qkdpayrjcwgvzyl1gvyn5nrhpv65";
         };
         libName = "harness";
         dependencies = [
@@ -902,9 +887,9 @@ rec {
       };
       "hashbrown" = rec {
         crateName = "hashbrown";
-        version = "0.17.1";
+        version = "0.17.2";
         edition = "2024";
-        sha256 = "0jmqz7i4yl6cm7rbn0i2ffkfrmwi6xkmzkaldr2v8bcsx2v0jngd";
+        sha256 = "1g1194xfmdlc8wl098vwg4cqxfh51jwsxyk28glb5zx5lqhslpkk";
         features = {
           "alloc" = [ "dep:alloc" ];
           "allocator-api2" = [ "dep:allocator-api2" ];
@@ -920,9 +905,9 @@ rec {
       };
       "indexmap" = rec {
         crateName = "indexmap";
-        version = "2.14.2";
+        version = "2.15.0";
         edition = "2024";
-        sha256 = "0mf86hbjkkcd82cpq683bblbs0zwa8ndla96ci8p1ji6bl7ijknc";
+        sha256 = "0y2bl7pvzwl5wqr79py3l3w7rmj2lsdy8x8sr4h2pcxdqprxkxvr";
         dependencies = [
           {
             name = "equivalent";
@@ -948,9 +933,9 @@ rec {
       };
       "js-sys" = rec {
         crateName = "js-sys";
-        version = "0.3.105";
+        version = "0.3.107";
         edition = "2021";
-        sha256 = "17pr58p55pxbflkjl2wz6pyz854j80nlgavjq4mcwr583q6x4myf";
+        sha256 = "0fjdb084avbdxqb6n14lzszwn91wg88npasfym7bz2q9ahhrvh4d";
         libName = "js_sys";
         authors = [
           "The wasm-bindgen Developers"
@@ -1034,9 +1019,14 @@ rec {
       };
       "loom" = rec {
         crateName = "loom";
-        version = "1.2.0";
+        version = "1.3.0";
         edition = "2021";
-        src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/loom; };
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/signal-message-nexus";
+          rev = "865d0e4fa0cec37f70fd3cfc51a65133cce329dc";
+          sha256 = "1lksq8h5003s2m2rapg5w8fs564i7lyryy7v80qnm84q8xmrzz11";
+        };
         dependencies = [
           {
             name = "datom-codec";
@@ -1104,9 +1094,14 @@ rec {
       };
       "message" = rec {
         crateName = "message";
-        version = "0.1.0";
+        version = "0.2.0";
         edition = "2021";
-        src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/message; };
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/signal-message-nexus";
+          rev = "865d0e4fa0cec37f70fd3cfc51a65133cce329dc";
+          sha256 = "1lksq8h5003s2m2rapg5w8fs564i7lyryy7v80qnm84q8xmrzz11";
+        };
         dependencies = [
           {
             name = "datom-codec";
@@ -1146,7 +1141,7 @@ rec {
       };
       "message-contract" = rec {
         crateName = "message-contract";
-        version = "0.2.0";
+        version = "0.3.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/contract; };
         libName = "message_contract";
@@ -1215,7 +1210,7 @@ rec {
       };
       "message-nexus-daemon" = rec {
         crateName = "message-nexus-daemon";
-        version = "0.2.1";
+        version = "0.3.0";
         edition = "2021";
         crateBin = [
           {
@@ -1313,7 +1308,7 @@ rec {
       };
       "message-nexus-translator" = rec {
         crateName = "message-nexus-translator";
-        version = "0.2.1";
+        version = "0.3.0";
         edition = "2021";
         crateBin = [
           {
@@ -1393,7 +1388,7 @@ rec {
       };
       "message-nexus-wire" = rec {
         crateName = "message-nexus-wire";
-        version = "0.2.1";
+        version = "0.3.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/wire; };
         libName = "message_nexus_wire";
@@ -1525,13 +1520,13 @@ rec {
       };
       "nexus" = rec {
         crateName = "nexus";
-        version = "0.17.0";
+        version = "0.18.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0";
-          sha256 = "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b";
+          rev = "b066d9d26f75058f3d38c198036e53c1d1d20a2b";
+          sha256 = "0537zyx84s3qch4kny2b1991wdv16pcs8f4i6pv3zay5lm8l00vv";
         };
         dependencies = [
           {
@@ -1591,13 +1586,13 @@ rec {
       };
       "nexus-exchange" = rec {
         crateName = "nexus-exchange";
-        version = "0.11.0";
+        version = "0.12.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0";
-          sha256 = "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b";
+          rev = "b066d9d26f75058f3d38c198036e53c1d1d20a2b";
+          sha256 = "0537zyx84s3qch4kny2b1991wdv16pcs8f4i6pv3zay5lm8l00vv";
         };
         libName = "nexus_exchange";
         dependencies = [
@@ -1637,13 +1632,13 @@ rec {
       };
       "nexus-querying" = rec {
         crateName = "nexus-querying";
-        version = "0.11.0";
+        version = "0.12.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0";
-          sha256 = "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b";
+          rev = "b066d9d26f75058f3d38c198036e53c1d1d20a2b";
+          sha256 = "0537zyx84s3qch4kny2b1991wdv16pcs8f4i6pv3zay5lm8l00vv";
         };
         libName = "nexus_querying";
         dependencies = [
@@ -1667,13 +1662,13 @@ rec {
       };
       "nexus-serving" = rec {
         crateName = "nexus-serving";
-        version = "0.12.0";
+        version = "0.13.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0";
-          sha256 = "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b";
+          rev = "b066d9d26f75058f3d38c198036e53c1d1d20a2b";
+          sha256 = "0537zyx84s3qch4kny2b1991wdv16pcs8f4i6pv3zay5lm8l00vv";
         };
         libName = "nexus_serving";
         dependencies = [
@@ -1813,9 +1808,9 @@ rec {
       };
       "pin-project-lite" = rec {
         crateName = "pin-project-lite";
-        version = "0.2.17";
+        version = "0.2.19";
         edition = "2018";
-        sha256 = "1kfmwvs271si96zay4mm8887v5khw0c27jc9srw1a75ykvgj54x8";
+        sha256 = "1zhg936sbx39c5mxhs1y9b2xdg3wd2bfxmzzyb9and0v0bawh87i";
         libName = "pin_project_lite";
 
       };
@@ -1836,7 +1831,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "full" ];
           }
@@ -1849,7 +1844,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "extra-traits" "parsing" "printing" "visit-mut" ];
           }
@@ -1950,7 +1945,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "full" "parsing" "printing" "proc-macro" ];
           }
@@ -2144,7 +2139,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             usesDefaultFeatures = false;
             features = [ "clone-impls" "derive" "parsing" "printing" "proc-macro" ];
           }
@@ -2274,14 +2269,14 @@ rec {
       };
       "signal" = rec {
         crateName = "signal";
-        version = "16.0.0";
+        version = "18.0.0";
         edition = "2024";
         links = "signal";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal";
-          rev = "f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f";
-          sha256 = "14jj1y86y06ckm37z23xry3982mzqldxsrfvx9i1757n3fivm5j6";
+          rev = "1ba7c856c48da8bea78868ddb0026eea5d091a16";
+          sha256 = "1pk3dfanmj7jbpah9lw90m8ph50xmd0bnc739f6ypwp2pchn2vsf";
         };
         dependencies = [
           {
@@ -2422,11 +2417,11 @@ rec {
         };
         resolvedDefaultFeatures = [ "clone-impls" "default" "derive" "full" "parsing" "printing" "proc-macro" ];
       };
-      "syn 3.0.5" = rec {
+      "syn 3.0.10" = rec {
         crateName = "syn";
-        version = "3.0.5";
+        version = "3.0.10";
         edition = "2021";
-        sha256 = "1yc9vbm1wqs68fyj5f1f3f9isyh6i7wpxccvfrgpfnzn200jxpqj";
+        sha256 = "0ygaz8ccgap0vb0faifk1xv1p2sayg490r038fab1c57lfzcrsaa";
         authors = [
           "David Tolnay <dtolnay@gmail.com>"
         ];
@@ -2535,28 +2530,20 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
           }
         ];
 
       };
       "tinyvec" = rec {
         crateName = "tinyvec";
-        version = "1.13.2";
+        version = "1.13.3";
         edition = "2018";
-        sha256 = "16yy9hpbl5a0j03w8jhldnyd6f6hcyxy2fd3z3c1hsg5qkaxxw2c";
+        sha256 = "1vphg4gnlpykjy5h4v7r8nl38ij4zr9qyh7qd34ddvwjyqaa6g7x";
         authors = [
           "Lokathor <zefria@gmail.com>"
         ];
-        dependencies = [
-          {
-            name = "tinyvec_macros";
-            packageId = "tinyvec_macros";
-            optional = true;
-          }
-        ];
         features = {
-          "alloc" = [ "tinyvec_macros" ];
           "arbitrary" = [ "dep:arbitrary" ];
           "bin-proto" = [ "dep:bin-proto" ];
           "borsh" = [ "dep:borsh" ];
@@ -2568,25 +2555,14 @@ rec {
           "schemars" = [ "dep:schemars" "alloc" ];
           "serde" = [ "dep:serde_core" ];
           "std" = [ "alloc" ];
-          "tinyvec_macros" = [ "dep:tinyvec_macros" ];
         };
-        resolvedDefaultFeatures = [ "alloc" "tinyvec_macros" ];
-      };
-      "tinyvec_macros" = rec {
-        crateName = "tinyvec_macros";
-        version = "0.1.1";
-        edition = "2018";
-        sha256 = "081gag86208sc3y6sdkshgw3vysm5d34p431dzw0bshz66ncng0z";
-        authors = [
-          "Soveu <marx.tomasz@gmail.com>"
-        ];
-
+        resolvedDefaultFeatures = [ "alloc" ];
       };
       "tokio" = rec {
         crateName = "tokio";
-        version = "1.53.1";
+        version = "1.54.2";
         edition = "2021";
-        sha256 = "1v8b3b45pkpbibls75yniqbvx5dlks2708141ljni5mnf6lawb10";
+        sha256 = "04kksrh2zimyd0177vb379h8v26aqd35y5jiv62mvhl69qyjsw7p";
         authors = [
           "Tokio Contributors <team@tokio.rs>"
         ];
@@ -2642,7 +2618,7 @@ rec {
             name = "socket2";
             packageId = "socket2";
             optional = true;
-            target = { target, features }: ((!(builtins.elem "wasm" target."family")) || (("wasi" == target."os" or null) && (!("p1" == target."env" or null))));
+            target = { target, features }: ((!(builtins.elem "wasm" target."family")) || ("emscripten" == target."os" or null) || (("wasi" == target."os" or null) && (!("p1" == target."env" or null))));
             features = [ "all" ];
           }
           {
@@ -2704,7 +2680,7 @@ rec {
           "tracing" = [ "dep:tracing" ];
           "windows-sys" = [ "dep:windows-sys" ];
         };
-        resolvedDefaultFeatures = [ "bytes" "io-util" "libc" "macros" "mio" "net" "rt" "rt-multi-thread" "signal" "signal-hook-registry" "socket2" "sync" "time" "tokio-macros" "tracing" "windows-sys" ];
+        resolvedDefaultFeatures = [ "bytes" "io-util" "libc" "macros" "mio" "net" "process" "rt" "rt-multi-thread" "signal" "signal-hook-registry" "socket2" "sync" "time" "tokio-macros" "tracing" "windows-sys" ];
       };
       "tokio-macros" = rec {
         crateName = "tokio-macros";
@@ -2727,7 +2703,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             features = [ "full" ];
           }
         ];
@@ -2781,14 +2757,14 @@ rec {
       };
       "translator" = rec {
         crateName = "translator";
-        version = "0.13.0";
+        version = "0.14.0";
         edition = "2021";
         crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "ec4980317a06b2d0c2d3430e6d4f9e6dd47c7eb0";
-          sha256 = "1qq7h1swds5582zybnyj9rpvwvvrgg29ap5wxkhx4bmfs4vljpbk";
+          rev = "6c878ba8cc8ab7ae1de89b3a5dbd7a91f62cbcd1";
+          sha256 = "1fzsiam83jjvk2ws1q7lga9lm8iik4gza65m3dhvndygdb5w9d5s";
         };
         dependencies = [
           {
@@ -2839,13 +2815,13 @@ rec {
       };
       "translator-client" = rec {
         crateName = "translator-client";
-        version = "0.9.0";
+        version = "0.10.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "1c5c8f17baf1788da7d00723d6964fba2a10510c";
-          sha256 = "13rl5yzbdhp6kll3zx8sysv1dr14wysaj6054aylh9rz6w8bpnqq";
+          rev = "ff0629ac3d71b6ff54d237e81fb5611dc7382f47";
+          sha256 = "1pldcgyw4brikgxz4j190y6sp252skm2mn907jhf9c20zvbra6zr";
         };
         libName = "translator_client";
         dependencies = [
@@ -2890,13 +2866,13 @@ rec {
       };
       "translator-contract" = rec {
         crateName = "translator-contract";
-        version = "0.6.0";
+        version = "0.7.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "1c5c8f17baf1788da7d00723d6964fba2a10510c";
-          sha256 = "13rl5yzbdhp6kll3zx8sysv1dr14wysaj6054aylh9rz6w8bpnqq";
+          rev = "ff0629ac3d71b6ff54d237e81fb5611dc7382f47";
+          sha256 = "1pldcgyw4brikgxz4j190y6sp252skm2mn907jhf9c20zvbra6zr";
         };
         libName = "translator_contract";
         dependencies = [
@@ -2935,13 +2911,13 @@ rec {
       };
       "translator-serving" = rec {
         crateName = "translator-serving";
-        version = "0.14.0";
+        version = "0.15.2";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "1c5c8f17baf1788da7d00723d6964fba2a10510c";
-          sha256 = "13rl5yzbdhp6kll3zx8sysv1dr14wysaj6054aylh9rz6w8bpnqq";
+          rev = "ff0629ac3d71b6ff54d237e81fb5611dc7382f47";
+          sha256 = "1pldcgyw4brikgxz4j190y6sp252skm2mn907jhf9c20zvbra6zr";
         };
         libName = "translator_serving";
         dependencies = [
@@ -2989,7 +2965,7 @@ rec {
           {
             name = "rustix";
             packageId = "rustix";
-            features = [ "process" "rand" ];
+            features = [ "rand" ];
           }
           {
             name = "signal";
@@ -3000,7 +2976,7 @@ rec {
             name = "tokio";
             packageId = "tokio";
             usesDefaultFeatures = false;
-            features = [ "macros" "net" "rt" "signal" ];
+            features = [ "macros" "net" "process" "rt" "signal" ];
           }
           {
             name = "translator";
@@ -3019,7 +2995,7 @@ rec {
             name = "tokio";
             packageId = "tokio";
             usesDefaultFeatures = false;
-            features = [ "macros" "net" "rt" "rt-multi-thread" "signal" ];
+            features = [ "macros" "net" "process" "rt" "rt-multi-thread" "signal" ];
           }
         ];
         features = {
@@ -3030,9 +3006,9 @@ rec {
       };
       "unicode-ident" = rec {
         crateName = "unicode-ident";
-        version = "1.0.24";
+        version = "1.0.27";
         edition = "2021";
-        sha256 = "0xfs8y1g7syl2iykji8zk5hgfi5jw819f5zsrbaxmlzwsly33r76";
+        sha256 = "0qv54hz0sxmspjyr162z3435pnyylzjjhx3j4k1s359pqgb59ix2";
         libName = "unicode_ident";
         authors = [
           "David Tolnay <dtolnay@gmail.com>"
@@ -3041,40 +3017,34 @@ rec {
       };
       "uuid" = rec {
         crateName = "uuid";
-        version = "1.26.1";
+        version = "1.29.3";
         edition = "2021";
-        sha256 = "1kl5nb7r3gpmkc43d6nbayvzqhcp2grczk6c7bxv80b6x70xmxif";
-        authors = [
-          "Ashley Mannix<ashleymannix@live.com.au>"
-          "Dylan DPC<dylan.dpc@gmail.com>"
-          "Hunar Roop Kahlon<hunar.roop@gmail.com>"
-        ];
+        sha256 = "0r1v5bh3xrdqgrywfmg9yqplyjm018a5gs0345qvvx52zxfv251w";
         dependencies = [
           {
             name = "js-sys";
             packageId = "js-sys";
             optional = true;
             usesDefaultFeatures = false;
-            target = { target, features }: (("wasm32" == target."arch" or null) && (("unknown" == target."os" or null) || ("none" == target."os" or null)) && (builtins.elem "atomics" targetFeatures));
+            target = { target, features }: ((builtins.elem "wasm" target."family") && (("unknown" == target."os" or null) || ("none" == target."os" or null)) && (builtins.elem "atomics" targetFeatures));
           }
           {
             name = "wasm-bindgen";
             packageId = "wasm-bindgen";
             optional = true;
             usesDefaultFeatures = false;
-            target = { target, features }: (("wasm32" == target."arch" or null) && (("unknown" == target."os" or null) || ("none" == target."os" or null)));
+            target = { target, features }: ((builtins.elem "wasm" target."family") && (("unknown" == target."os" or null) || ("none" == target."os" or null)));
           }
         ];
         devDependencies = [
           {
             name = "wasm-bindgen";
             packageId = "wasm-bindgen";
-            target = { target, features }: (("wasm32" == target."arch" or null) && (("unknown" == target."os" or null) || ("none" == target."os" or null)));
+            target = { target, features }: ((builtins.elem "wasm" target."family") && (("unknown" == target."os" or null) || ("none" == target."os" or null)));
           }
         ];
         features = {
           "arbitrary" = [ "dep:arbitrary" ];
-          "atomic" = [ "dep:atomic" ];
           "borsh" = [ "dep:borsh" "dep:borsh-derive" ];
           "bytemuck" = [ "dep:bytemuck" ];
           "default" = [ "std" ];
@@ -3089,11 +3059,9 @@ rec {
           "slog" = [ "dep:slog" ];
           "std" = [ "wasm-bindgen?/std" "js-sys?/std" ];
           "uuid-rng-internal-lib" = [ "dep:uuid-rng-internal-lib" ];
-          "v1" = [ "atomic" ];
           "v3" = [ "md5" ];
           "v4" = [ "rng" ];
           "v5" = [ "sha1" ];
-          "v6" = [ "atomic" ];
           "v7" = [ "rng" ];
           "zerocopy" = [ "dep:zerocopy" ];
         };
@@ -3117,9 +3085,9 @@ rec {
       };
       "wasm-bindgen" = rec {
         crateName = "wasm-bindgen";
-        version = "0.2.128";
+        version = "0.2.130";
         edition = "2021";
-        sha256 = "1gsi4ggm03dqr3j9bcc1sbxzmkw6ykm3cqx4g8xmw31v7niqgjxf";
+        sha256 = "071xi9mqha1vdrxsjgndjgcf0azkl8g5yahkn2qbiiynvla1q650";
         libName = "wasm_bindgen";
         authors = [
           "The wasm-bindgen Developers"
@@ -3128,11 +3096,6 @@ rec {
           {
             name = "cfg-if";
             packageId = "cfg-if";
-          }
-          {
-            name = "once_cell";
-            packageId = "once_cell";
-            usesDefaultFeatures = false;
           }
           {
             name = "wasm-bindgen-macro";
@@ -3150,12 +3113,6 @@ rec {
             rename = "rustversion-compat";
           }
         ];
-        devDependencies = [
-          {
-            name = "once_cell";
-            packageId = "once_cell";
-          }
-        ];
         features = {
           "default" = [ "std" ];
           "enable-interning" = [ "std" ];
@@ -3168,9 +3125,9 @@ rec {
       };
       "wasm-bindgen-macro" = rec {
         crateName = "wasm-bindgen-macro";
-        version = "0.2.128";
+        version = "0.2.130";
         edition = "2021";
-        sha256 = "1vdrjrb7yqh8p0r0yr93rlaq9iq05hy1wl9kbsjv7a61wc8xb456";
+        sha256 = "1ncfybmdiczbsjz8a257a13k8n7dnl15khvgjrkbzgcslc11m4vf";
         procMacro = true;
         libName = "wasm_bindgen_macro";
         authors = [
@@ -3192,9 +3149,9 @@ rec {
       };
       "wasm-bindgen-macro-support" = rec {
         crateName = "wasm-bindgen-macro-support";
-        version = "0.2.128";
+        version = "0.2.130";
         edition = "2021";
-        sha256 = "12p4jm9dr88h1j5sglycizvvxvr05pgmz7aa2v9g47h7y23lh7j1";
+        sha256 = "0fm58fh6gkhlmi15rhzvcgz35x5s6kkvi9ik3s1vsmg4h11bb91c";
         libName = "wasm_bindgen_macro_support";
         authors = [
           "The wasm-bindgen Developers"
@@ -3214,7 +3171,7 @@ rec {
           }
           {
             name = "syn";
-            packageId = "syn 3.0.5";
+            packageId = "syn 3.0.10";
             features = [ "visit" "visit-mut" "full" "extra-traits" ];
           }
           {
@@ -3228,10 +3185,10 @@ rec {
       };
       "wasm-bindgen-shared" = rec {
         crateName = "wasm-bindgen-shared";
-        version = "0.2.128";
+        version = "0.2.130";
         edition = "2021";
         links = "wasm_bindgen";
-        sha256 = "0ghh8hqx038h9c9zj1rlmzlv2k2shh917q756dn054hcipbir541";
+        sha256 = "17iq85zyk1z7hq533c0apj5ix0y0ks35fbszxv31cl3jk0vrq7rv";
         libName = "wasm_bindgen_shared";
         authors = [
           "The wasm-bindgen Developers"

@@ -16,3 +16,10 @@ extern crate alloc;
 pub struct Configuration {
     pub session_vector: alloc::vec::Vec<capsule::signal::Session>,
 }
+#[rustfmt::skip]
+impl ::signal::Contracted for Configuration {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1233094098208685081i64),
+        &[<::capsule::signal::Session as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}

@@ -38,7 +38,7 @@ use nexus_serving::{
 };
 use shared_translator::Caller;
 use signal::{
-    Contracted, Delivery, Dispatch, Frame, FrameCapacity, Restorable, Signal, Signalizable,
+    Delivery, Dispatch, Frame, FrameCapacity, Greeting, Restorable, Signal, Signalizable,
 };
 use std::convert::Infallible;
 use std::marker::PhantomData;
@@ -124,7 +124,7 @@ pub trait Calling: Send + Sync + 'static {
 }
 
 /// One Nexus's public socket, called by Signal: each call is one connection,
-/// greeted with that Nexus's contract digest, one query, and its answer read
+/// greeted with that Nexus's greeting, one query, and its answer read
 /// to the exchange's end, within the admission.
 struct Lane<Query, Response> {
     socket: PathBuf,
@@ -134,7 +134,7 @@ struct Lane<Query, Response> {
 
 impl<Query, Response> Lane<Query, Response>
 where
-    Query: Contracted,
+    Query: Greeting,
     Dispatch<Query>: Signalizable,
     Response: rkyv::Archive,
     Delivery<Response>: rkyv::Archive,

@@ -50,3 +50,24 @@ pub trait Emitted {
 impl Emitted for Mint {
     type Outcome = Minting_Data;
 }
+#[rustfmt::skip]
+impl ::signal::Contracted for Mint {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1721288287976751986i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Emission {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-5209603928141925299i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Outcome {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3146120524209327973i64),
+        &[<::message::signal::RequestId as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}

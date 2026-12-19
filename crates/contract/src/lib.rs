@@ -18,12 +18,12 @@ pub mod emission;
 /// The call the public socket answers: a `message::signal::Input`. The
 /// `Enveloping` trait and that input are both foreign to the translator's
 /// callers, so the call a socket carries is this type of the contract's own,
-/// greeted with the signal's digest.
+/// greeted with the signal's own greeting.
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Call(pub message::signal::Input);
 
-impl signal::Contracted for Call {
-    const CONTRACT_DIGEST: signal::ContractDigest = message::signal::DIGEST;
+impl signal::Greeting for Call {
+    const GREETING: signal::ContractDigest = <message::signal::Input as signal::Greeting>::GREETING;
 }
 
 /// What the public socket answers a call with: a `message::signal::Output`.

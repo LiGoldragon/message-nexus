@@ -1,10 +1,11 @@
-# Message Nexus 0.2.1
+# Message Nexus 0.3.0
 
 From Notion message-nexus 0.1.0 (with nexus 1, translator 0, capsule-nexus 1,
-codex-harness-nexus 1 and loom 0). `message` 0.1.0 and `loom` 1.2.0, the
-contract the Capsule and the Codex Harness Nexus import, are unchanged; 0.2.0
-is the Nexus itself and its translator; 0.2.1 stages the Matrix file by the
-temporary-file library (UPGRADES).
+codex-harness-nexus 1 and loom 0). 0.2.0 is the Nexus itself and its
+translator; 0.2.1 stages the Matrix file by the temporary-file library; 0.3.0
+repins to Ethos Zero 52.0.1, Signal 18, Nexus 0.18, Translator 0.14, Capsule
+Nexus 1.3.1 and Codex Harness Nexus 1.3.0, and no longer holds `message` and
+`loom`, which are signal-message-nexus's (UPGRADES).
 
 ## One Nexus, one translator
 
@@ -26,11 +27,14 @@ flowchart LR
 
 ## The contracts
 
-- **Public signal**: `message::signal`, in the `message` crate, which is not
-  edited here. Its `Input` and `Output` are foreign to this workspace's
-  contract and so is the translator's `Enveloping`, so the socket carries
-  `message_contract::Call` and answers `Answer`, newtypes that bear the
-  signal's digest. They are not in the Notion; the orphan rule asks for them.
+- **Public signal**: `message::signal`, in the `message` crate of
+  signal-message-nexus (0.2.0, at `865d0e4`), which is not edited here. Its
+  `Input` and `Output` are foreign to this workspace's contract and so is the
+  translator's `Enveloping`, so the socket carries `message_contract::Call`
+  and answers `Answer`, newtypes of the contract's own. `Call` is written by
+  hand and bears `Greeting` with the signal's own greeting,
+  `<message::signal::Input as Greeting>::GREETING`, so the socket greets as
+  the signal does. They are not in the Notion; the orphan rule asks for them.
 - **Meta signal**: `Configure.⟦Session⟧`, answered `Configured.⟦Session⟧`. It
   has no refusal: a Matrix file that cannot be written is reported and the
   Nexus goes on with what it holds.

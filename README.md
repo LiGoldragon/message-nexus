@@ -1,6 +1,6 @@
 # message-nexus
 
-The Message Nexus of Notion message-nexus 0.1.0: every message between
+The Message Nexus 0.3.0, of Notion message-nexus 0.1.0: every message between
 threads, from a thread or the living by hand, goes through it. It finds the
 threads running now by calling the Capsule Nexus and the Codex Harness Nexus
 by Signal, and hands a message to the one it is for: a Claude thread's pane by
@@ -11,16 +11,17 @@ the Capsule's `Prompt`, a Codex thread's session by the Codex Harness Nexus's
 
 | Crate | What it holds |
 |---|---|
-| `crates/message` | `message` 0.1.0: `message::signal`, the public signal and the `Message`, declared in `ethos/signal.ethos` and generated whole; the Capsule and the Codex Harness Nexus import it by git rev |
-| `crates/loom` | `loom` 1.2.0: a stand-in for the Loom's library, held here so that every Nexus shares one `ThreadName` until the Loom has a repository |
-| `crates/contract` | `message-contract` 0.2.0: the meta signal, the Matrix and the emission, in `ethos/` and generated whole; the call types the public socket carries; under `translating`, the minting of an id |
-| `crates/wire` | `message-nexus-wire` 0.2.1: the Nexus's name, the sockets of the Capsule and of the Codex Harness Nexus found in the same place, the Matrix file |
-| `crates/daemon` | `message-nexus-daemon` 0.2.1: the Nexus, binary `message-nexus` |
-| `crates/translator` | `message-nexus-translator` 0.2.1: the translator `message-translator`, the command `message`, and `message-meta`, `message-pair`, `message-place`, `message-configuration` |
+| `crates/contract` | `message-contract` 0.3.0: the meta signal, the Matrix and the emission, in `ethos/` and generated whole; the call types the public socket carries; under `translating`, the minting of an id |
+| `crates/wire` | `message-nexus-wire` 0.3.0: the Nexus's name, the sockets of the Capsule and of the Codex Harness Nexus found in the same place, the Matrix file |
+| `crates/daemon` | `message-nexus-daemon` 0.3.0: the Nexus, binary `message-nexus` |
+| `crates/translator` | `message-nexus-translator` 0.3.0: the translator `message-translator`, the command `message`, and `message-meta`, `message-pair`, `message-place`, `message-configuration` |
 
-The Capsule and the Codex Harness Nexus depend on `message` and `loom` by git
-rev `2192306` of this repository; the workspace's `[patch]` sends those to its
-own members, so the types unify.
+`message` 0.2.0 and `loom` 1.3.0, the public signal and the Loom's stand-in,
+are not here: they are in signal-message-nexus at `865d0e4`, and this
+workspace takes them from there by git rev, as Capsule Nexus 1.3.1 and Codex
+Harness Nexus 1.3.0 do, so one `Message` and one `ThreadName` are in the
+build. The Codex Harness Nexus is 1.3.0, `04885fe` on branch
+`notion-harness`.
 
 ## By hand
 
