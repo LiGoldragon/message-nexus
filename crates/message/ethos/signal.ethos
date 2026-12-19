@@ -1,0 +1,28 @@
+Signal
+[ :nexus:[ Unobserved ]
+  :loom:[ ThreadName ] ]
+[ Send.{ Sender Receiver Request }
+  List ]
+[ Sent.RequestId
+  Listed.⟦ThreadName⟧
+  Down.Receiver
+  Refused.Integer
+  Unobserved ]
+[ Sender.ThreadName
+  Receiver.ThreadName
+  RequestId.String
+  Request.[
+    Order.String
+    Question.String
+    Verbatim.String
+    Paraphrased.String
+    Notice.String
+    Result.{ RequestId String } ]
+  Letter.{ Sender RequestId String }
+  Message.[
+    Order.Letter
+    Question.Letter
+    Verbatim.Letter
+    Paraphrased.Letter
+    Notice.Letter
+    Result.Letter ] ]
