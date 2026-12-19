@@ -1,5 +1,28 @@
 # Upgrades
 
+## 0.2.1 — a revision: the Matrix file is staged by the temporary-file library
+
+**Nothing moves together on the wire.** No type, input or output changes: the
+contracts, their digests and the Matrix file's format are 0.2.0's, and a 0.2.0
+peer and a 0.2.1 peer speak the same wire and read the same file. `wire`,
+`daemon` and `translator` are 0.2.1; `message` 0.1.0, `loom` 1.2.0 and
+`message-contract` 0.2.0 are untouched, in content and in version. The tests
+follow in message-nexus-tests 0.1.2.
+
+| Greeting | 0.2.0 | 0.2.1 |
+|---|---|---|
+| public socket | `7413983324309847871` | `7413983324309847871` (unchanged) |
+| meta socket | `-8843218506556817923` | `-8843218506556817923` (unchanged) |
+
+- **No staging name in code.** The Nexus staged its write in `<file>.next`, a
+  literal, and the configuration tool in `<file>.<its process id>` and then
+  hard-linked it. Both now stage in a file of their own in the Matrix file's
+  own directory, named by the `tempfile` crate, the way Codex Harness Nexus
+  1.2.6 does: `write` persists it by rename over the file, and `create`
+  persists it without overwriting, answering `Present` where a file is there,
+  and a staged file that does not become the file is removed.
+- **Pins.** Unchanged from 0.2.0; `tempfile` 3 is new in `message-nexus-wire`.
+
 ## 0.2.0 — the Message Nexus itself, from Notion message-nexus 0.1.0
 
 **Nothing moves in `message` 0.1.0 or `loom` 1.2.0.** They are untouched, in

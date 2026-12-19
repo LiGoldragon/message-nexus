@@ -166,6 +166,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "fastrand"
+version = "2.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+
+[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -344,7 +350,7 @@ dependencies = [
 
 [[package]]
 name = "message-nexus-daemon"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "capsule-contract",
  "codex-harness-contract",
@@ -366,7 +372,7 @@ dependencies = [
 
 [[package]]
 name = "message-nexus-translator"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "message-contract",
  "message-nexus-wire",
@@ -379,13 +385,14 @@ dependencies = [
 
 [[package]]
 name = "message-nexus-wire"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "capsule-nexus-wire",
  "codex-harness-nexus-wire",
  "message-contract",
  "nexus-exchange",
  "signal",
+ "tempfile",
  "translator",
 ]
 
@@ -686,6 +693,18 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "tempfile"
+version = "3.27.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+dependencies = [
+ "fastrand",
+ "once_cell",
+ "rustix",
+ "windows-sys",
 ]
 
 [[package]]

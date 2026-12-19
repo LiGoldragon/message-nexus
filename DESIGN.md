@@ -1,9 +1,10 @@
-# Message Nexus 0.2.0
+# Message Nexus 0.2.1
 
 From Notion message-nexus 0.1.0 (with nexus 1, translator 0, capsule-nexus 1,
 codex-harness-nexus 1 and loom 0). `message` 0.1.0 and `loom` 1.2.0, the
 contract the Capsule and the Codex Harness Nexus import, are unchanged; 0.2.0
-is the Nexus itself and its translator.
+is the Nexus itself and its translator; 0.2.1 stages the Matrix file by the
+temporary-file library (UPGRADES).
 
 ## One Nexus, one translator
 
@@ -75,8 +76,10 @@ A `Result` carries the id of the request it answers, so it mints nothing.
 `Configuration`. No file: no Herdr session, the Codex threads alone. A file of
 another format is refused, and the Nexus does not start from it: ruling csz3,
 no Matrix upgrade. The configuration tool writes the first file, only where
-there is none, staging in a file named after its process; the Nexus writes it
-whole at each Configure, staging in `<file>.next`, and renames over it.
+there is none, staging in a file of its own, named by the temporary-file library, in the
+file's directory, and persisting it without overwriting (`Present` where a file
+came meanwhile); the Nexus writes it whole at each Configure, staging the same
+way, and renames over it. No staging name is written in code.
 
 ## The id
 

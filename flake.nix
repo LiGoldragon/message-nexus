@@ -1,5 +1,5 @@
 {
-  description = "Message Nexus 0.2.0 — the Nexus that finds the threads running and hands a message to the one it is for, and its translator";
+  description = "Message Nexus 0.2.1 — the Nexus that finds the threads running and hands a message to the one it is for, and its translator";
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";

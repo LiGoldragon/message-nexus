@@ -10,8 +10,8 @@
 //!
 //! Only the Nexus writes over its Matrix file. Where a file is there, of any
 //! format, this tool refuses and writes nothing, before it writes anything of
-//! its own; its own bytes are staged in a file named after its process, never
-//! the Nexus's, so a Nexus writing at the same time loses nothing. Every
+//! its own; its own bytes are staged in a file of their own, named by the
+//! temporary-file library, so a Nexus writing at the same time loses nothing. Every
 //! change after the first is a Configure on the Nexus's meta socket. A place
 //! whose file is of another format is given a new one here once that file is
 //! taken away.
